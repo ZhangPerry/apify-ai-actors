@@ -1,0 +1,37 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "url": { "type": "string" },
+      "status": { "type": "string" },
+      "sourceDiscovery": { "type": "string" },
+      "title": { "type": "string" },
+      "markdown": { "type": "string" },
+      "wordCount": { "type": "integer" },
+      "estimatedTokens": { "type": "integer" },
+      "truncated": { "type": "boolean" },
+      "extractedAt": { "type": "string" }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": ["title", "sourceDiscovery", "status", "wordCount", "estimatedTokens", "url"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "title": { "label": "Doc Title", "format": "text" },
+          "sourceDiscovery": { "label": "Discovery", "format": "text" },
+          "status": { "label": "Status", "format": "text" },
+          "wordCount": { "label": "Words", "format": "number" },
+          "estimatedTokens": { "label": "Est. Tokens", "format": "number" },
+          "url": { "label": "URL", "format": "link" }
+        }
+      }
+    }
+  }
+}

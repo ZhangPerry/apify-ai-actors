@@ -1,0 +1,38 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "repository": { "type": "string" },
+      "url": { "type": "string" },
+      "status": { "type": "string" },
+      "description": { "type": "string" },
+      "language": { "type": "string" },
+      "license": { "type": ["string", "null"] },
+      "stars": { "type": "integer" },
+      "forks": { "type": "integer" },
+      "openIssuesCount": { "type": "integer" }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": ["repository", "status", "language", "stars", "forks", "openIssuesCount", "url"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "repository": { "label": "Repository", "format": "text" },
+          "status": { "label": "Status", "format": "text" },
+          "language": { "label": "Language", "format": "text" },
+          "stars": { "label": "Stars", "format": "number" },
+          "forks": { "label": "Forks", "format": "number" },
+          "openIssuesCount": { "label": "Open Issues", "format": "number" },
+          "url": { "label": "Repo URL", "format": "link" }
+        }
+      }
+    }
+  }
+}
