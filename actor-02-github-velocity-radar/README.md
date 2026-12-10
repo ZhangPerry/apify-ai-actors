@@ -8,8 +8,8 @@ Production-ready **Apify Pay-Per-Event (PPE)** Actor for tech ops, developer adv
 - **Velocity & Release Tracking**: Captures star count, fork ratio, open issues, recent push activity, latest release tag/date, and release cadence within `lookbackDays`.
 - **Pain-Point Clustering**: Filters out pull requests, scores open public issues by comment + reaction heat, and classifies recurring themes (`auth_oauth`, `rate_limit_network`, `memory_performance`, `deployment_docker`, `webhooks_integrations`, `docs_onboarding`, `ui_ux`, `general_bug`).
 - **2026 Pay-Per-Event (PPE) Billing**:
-  - `actor-start`: `$0.01` per run
-  - `repo-analyzed`: `$0.015` per public repository successfully analyzed (`$15.00 / 1,000 repos`)
+  - `actor-start`: `$0.002` per run
+  - `repo-analyzed`: `$0.0039` per public repository successfully analyzed (`$3.90 / 1,000 repos`)
   - Safe budget fallback: Stops cleanly before exceeding `APIFY_MAX_TOTAL_CHARGE_USD` and never bills for 404/rate-limited/failed repositories.
 
 ## Input Example

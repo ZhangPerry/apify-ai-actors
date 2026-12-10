@@ -70,8 +70,7 @@
       "type": "string",
       "description": "Optional read-only GitHub PAT to raise public API rate limits from 60 to 5,000 req/hr. Never logged or stored.",
       "editor": "textfield",
-      "isSecret": true,
-      "default": ""
+      "isSecret": true
     }
   }
 }

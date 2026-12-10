@@ -52,7 +52,7 @@
           "name": "Apify account"
         }
       },
-      "notes": "Calls llms-txt-sitemap-bundler ($0.005/run + $0.0025/doc) with fastMode=true & maxRunSecs=240. For >60 docs, set waitForFinish=false and use Apify Webhook or Wait + Get Dataset polling."
+      "notes": "Calls llms-txt-sitemap-bundler ($0.002/run + $0.0024/doc) with fastMode=true & maxRunSecs=240. For >60 docs, set waitForFinish=false and use Apify Webhook or Wait + Get Dataset polling."
     },
     {
       "parameters": {

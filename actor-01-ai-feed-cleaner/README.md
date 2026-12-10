@@ -14,8 +14,8 @@ Production-ready **Apify Pay-Per-Event (PPE)** Actor built to solve the two bigg
   - Never bypasses paywalls, login gates, or CAPTCHAs/anti-bot challenges—detects and skips safely without charging `page-extracted`.
   - SSRF protection blocks private/loopback/metadata IP ranges.
 - **2026 Pay-Per-Event (PPE) Billing**:
-  - `actor-start`: `$0.005` per run
-  - `page-extracted`: `$0.002` per successfully extracted page or feed item (`$2.00 / 1,000 pages`)
+  - `actor-start`: `$0.002` per run
+  - `page-extracted`: `$0.0019` per successfully extracted page or feed item (`$1.90 / 1,000 pages`)
   - Safe budget guard: Checks `ChargingManager` remaining budget (`APIFY_MAX_TOTAL_CHARGE_USD`) before extracting each item so runs stop gracefully at the user's spending cap.
 
 ## Input Example

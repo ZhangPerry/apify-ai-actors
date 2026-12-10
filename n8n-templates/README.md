@@ -7,17 +7,17 @@ Three ready-to-import, zero-boilerplate **n8n** workflow templates that turn pub
 1. **`01-daily-ai-intel-digest.json` — Daily AI Industry Intel Digest**
    - Fetches public AI release notes, engineering blogs, and RSS/Atom feeds via **`huanxi12301/ai-feed-cleaner`**.
    - Deduplicates by SHA-256 `contentHash`, estimates token counts, and formats a clean Markdown digest for Slack/Discord/Webhook delivery—with optional direct handoff to any AI Agent / LLM node.
-   - **Estimated Apify PPE Run Cost**: ~$0.045/day for 20 clean items (`$0.005` start + `20 * $0.002`).
+   - **Estimated Apify PPE Run Cost**: ~$0.040/day for 20 clean items (`$0.002` start + `20 * $0.0019`).
 
 2. **`02-daily-github-competitor-radar.json` — Daily GitHub Competitor Velocity & Pain-Point Radar**
    - Queries official public GitHub APIs via **`huanxi12301/github-velocity-radar`** for tracked competitor or ecosystem repos.
    - Ranks repositories by velocity score, flags new releases, and surfaces top high-heat user pain points (`auth_oauth`, `rate_limit_network`, `webhooks_integrations`, etc.).
-   - **Estimated Apify PPE Run Cost**: ~$0.055/day for 3 tracked repos (`$0.01` start + `3 * $0.015`).
+   - **Estimated Apify PPE Run Cost**: ~$0.014/day for 3 tracked repos (`$0.002` start + `3 * $0.0039`).
 
 3. **`03-daily-llms-txt-rag-sync.json` — Daily `llms.txt` & Sitemap RAG Docs Sync**
    - Probes `/llms-full.txt`, `/llms.txt`, and `robots.txt` / `sitemap.xml` via **`huanxi12301/llms-txt-sitemap-bundler`** without headless browsers.
    - Outputs deduplicated, token-counted Markdown chunks ready for Supabase/Qdrant/Pinecone RAG ingestion or Slack notifications.
-   - **Estimated Apify PPE Run Cost**: ~$0.08/run for 30 bundled docs (`$0.005` start + `30 * $0.0025`).
+   - **Estimated Apify PPE Run Cost**: ~$0.074/run for 30 bundled docs (`$0.002` start + `30 * $0.0024`).
 
 ## Large-Batch Best Practice (Avoiding n8n's 300s Sync Timeout)
 

@@ -12,8 +12,8 @@ Zero-browser, ultra-fast **Apify Pay-Per-Event (PPE)** Actor built for **MCP ser
 - **Strict Compliance**:
   - Honors `robots.txt` (`respectRobotsTxt: true`), locks scope via `sameOriginOnly: true`, blocks private/SSRF IPs, and refuses to bypass auth/paywall/CAPTCHA gates (zero charge on skipped/blocked pages).
 - **2026 Pay-Per-Event (PPE) Billing**:
-  - `actor-start`: `$0.005` per run
-  - `doc-bundled`: `$0.0025` per documentation page or `llms-full.txt` section bundled (`$2.50 / 1,000 docs`)
+  - `actor-start`: `$0.002` per run
+  - `doc-bundled`: `$0.0024` per documentation page or `llms-full.txt` section bundled (`$2.40 / 1,000 docs`)
 
 ## Input Example
 

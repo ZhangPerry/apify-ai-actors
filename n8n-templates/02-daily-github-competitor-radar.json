@@ -52,7 +52,7 @@
           "name": "Apify account"
         }
       },
-      "notes": "Calls github-velocity-radar PPE Actor ($0.01/run + $0.015/repo) via official GitHub API. For large batches (>15 repos), set waitForFinish=false and use Apify Webhook or Wait + Get Dataset polling to stay well clear of n8n's 300s sync timeout."
+      "notes": "Calls github-velocity-radar PPE Actor ($0.002/run + $0.0039/repo) via official GitHub API. For large batches (>15 repos), set waitForFinish=false and use Apify Webhook or Wait + Get Dataset polling to stay well clear of n8n's 300s sync timeout."
     },
     {
       "parameters": {

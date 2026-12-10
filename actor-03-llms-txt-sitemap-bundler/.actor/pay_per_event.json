@@ -2,11 +2,11 @@
   "actor-start": {
     "eventTitle": "Actor Run Start",
     "eventDescription": "One-time initialization charge when the llms.txt & Sitemap Bundler run starts.",
-    "eventPriceUsd": 0.005
+    "eventPriceUsd": 0.002
   },
   "doc-bundled": {
     "eventTitle": "Documentation Page or Section Bundled",
     "eventDescription": "Charged per documentation page or llms-full.txt section bundled into clean LLM-ready Markdown. Blocked, disallowed, or failed URLs are never charged.",
-    "eventPriceUsd": 0.0025
+    "eventPriceUsd": 0.0024
   }
 }
