@@ -1,0 +1,100 @@
+{
+  "title": "AI Feed & Web Cleaner Input",
+  "description": "Configure public web URLs and RSS/Atom feed URLs to clean into LLM-ready Markdown and JSON.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "urls": {
+      "title": "Public Web Page URLs",
+      "type": "array",
+      "description": "List of public HTTP/HTTPS web page URLs to fetch and convert into clean Markdown + JSON.",
+      "editor": "requestListSources",
+      "prefill": [
+        { "url": "https://docs.n8n.io/release-notes/" }
+      ],
+      "default": []
+    },
+    "feedUrls": {
+      "title": "RSS / Atom Feed URLs",
+      "type": "array",
+      "description": "List of public RSS 2.0 or Atom XML feed URLs to parse into structured feed items.",
+      "editor": "stringList",
+      "prefill": [
+        "https://openai.com/news/rss.xml"
+      ],
+      "default": []
+    },
+    "outputFormat": {
+      "title": "Output Format",
+      "type": "string",
+      "description": "Choose whether dataset items include both Markdown and structured metadata or Markdown only.",
+      "editor": "select",
+      "enum": ["markdown_and_json", "markdown_only", "json_only"],
+      "enumTitles": ["Markdown + Structured JSON", "Markdown Only", "Structured JSON Only"],
+      "default": "markdown_and_json"
+    },
+    "maxPages": {
+      "title": "Max Extracted Items",
+      "type": "integer",
+      "description": "Maximum number of pages or feed entries to extract in a single run (1-500).",
+      "minimum": 1,
+      "maximum": 500,
+      "default": 25
+    },
+    "fastMode": {
+      "title": "Fast Mode (n8n 300s Timeout & Context-Window Guard)",
+      "type": "boolean",
+      "description": "Enabled by default. Caps per-item Markdown/links/headings and enforces a <290s run deadline so @apify/n8n-nodes-apify never hits the 300s sync timeout or blows up AI Agent context windows.",
+      "default": true
+    },
+    "maxCharsPerItem": {
+      "title": "Max Characters per Item",
+      "type": "integer",
+      "description": "Hard character ceiling per extracted item (500-100000; default 6000 in fastMode) to prevent LLM context bloat.",
+      "minimum": 500,
+      "maximum": 100000,
+      "default": 6000
+    },
+    "maxRunSecs": {
+      "title": "Max Run Wall-Clock Seconds",
+      "type": "integer",
+      "description": "Graceful stop deadline in seconds (10-290 in fastMode, default 240s) so partial results always return before n8n's 300s synchronous timeout.",
+      "minimum": 10,
+      "maximum": 3600,
+      "default": 240
+    },
+    "respectRobotsTxt": {
+      "title": "Respect robots.txt",
+      "type": "boolean",
+      "description": "Strictly check and honor site robots.txt rules before fetching pages.",
+      "default": true
+    },
+    "includeLinks": {
+      "title": "Include Extracted Links",
+      "type": "boolean",
+      "description": "Include deduplicated outbound/reference links discovered in the main content.",
+      "default": true
+    },
+    "includeMetadata": {
+      "title": "Include SEO & Token Metadata",
+      "type": "boolean",
+      "description": "Include headings, canonical URL, published date, word count, estimated tokens, and content hash.",
+      "default": true
+    },
+    "timeoutSecs": {
+      "title": "HTTP Timeout (Seconds)",
+      "type": "integer",
+      "description": "Per-request HTTP timeout in seconds (3-60).",
+      "minimum": 3,
+      "maximum": 60,
+      "default": 15
+    },
+    "userAgent": {
+      "title": "Custom User-Agent",
+      "type": "string",
+      "description": "Transparent User-Agent header sent with public HTTP requests.",
+      "editor": "textfield",
+      "default": "Apify-AI-Feed-Cleaner/1.0 (+https://apify.com)"
+    }
+  }
+}

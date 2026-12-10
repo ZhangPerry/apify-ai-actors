@@ -1,0 +1,77 @@
+{
+  "title": "GitHub Velocity & Pain-Point Radar Input",
+  "description": "Analyze public GitHub repositories for release cadence, velocity signals, and recurring user pain points.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "repositories": {
+      "title": "Public Repositories (owner/repo or URL)",
+      "type": "array",
+      "description": "List of public GitHub repositories to analyze, e.g. n8n-io/n8n or https://github.com/apify/apify-sdk-python.",
+      "editor": "stringList",
+      "prefill": ["n8n-io/n8n", "apify/apify-sdk-python"],
+      "default": []
+    },
+    "searchQuery": {
+      "title": "Optional GitHub Search Query",
+      "type": "string",
+      "description": "Optional public repository search query (e.g. 'topic:n8n stars:>100') to discover additional repos.",
+      "editor": "textfield",
+      "default": ""
+    },
+    "maxSearchRepos": {
+      "title": "Max Repos from Search Query",
+      "type": "integer",
+      "description": "Maximum number of repositories to pull from searchQuery (1-25).",
+      "minimum": 1,
+      "maximum": 25,
+      "default": 5
+    },
+    "lookbackDays": {
+      "title": "Lookback Window (Days)",
+      "type": "integer",
+      "description": "Window in days for counting recent releases and active issue velocity (1-90).",
+      "minimum": 1,
+      "maximum": 90,
+      "default": 14
+    },
+    "maxIssuesPerRepo": {
+      "title": "Max Open Issues Sampled per Repo",
+      "type": "integer",
+      "description": "Number of top-commented open public issues to analyze per repository (5-50).",
+      "minimum": 5,
+      "maximum": 50,
+      "default": 25
+    },
+    "maxReleasesPerRepo": {
+      "title": "Max Releases Sampled per Repo",
+      "type": "integer",
+      "description": "Number of latest releases to fetch per repository (1-20).",
+      "minimum": 1,
+      "maximum": 20,
+      "default": 5
+    },
+    "includePainPoints": {
+      "title": "Extract & Cluster Pain Points",
+      "type": "boolean",
+      "description": "Group public non-PR issues by pain-point category and heat score.",
+      "default": true
+    },
+    "timeoutSecs": {
+      "title": "API Timeout (Seconds)",
+      "type": "integer",
+      "description": "HTTP timeout per GitHub API call (3-30).",
+      "minimum": 3,
+      "maximum": 30,
+      "default": 15
+    },
+    "githubToken": {
+      "title": "Optional GitHub Token (Increases Rate Limit)",
+      "type": "string",
+      "description": "Optional read-only GitHub PAT to raise public API rate limits from 60 to 5,000 req/hr. Never logged or stored.",
+      "editor": "textfield",
+      "isSecret": true,
+      "default": ""
+    }
+  }
+}

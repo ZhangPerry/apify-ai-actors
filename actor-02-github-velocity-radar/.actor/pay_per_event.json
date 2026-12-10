@@ -1,0 +1,12 @@
+{
+  "actor-start": {
+    "eventTitle": "Actor Run Start",
+    "eventDescription": "One-time initialization charge when the GitHub Velocity Radar run starts.",
+    "eventPriceUsd": 0.01
+  },
+  "repo-analyzed": {
+    "eventTitle": "Public Repository Analyzed",
+    "eventDescription": "Charged per public GitHub repository successfully analyzed with velocity metrics, releases, and pain-point clusters. 404 or rate-limited repos are not charged.",
+    "eventPriceUsd": 0.015
+  }
+}

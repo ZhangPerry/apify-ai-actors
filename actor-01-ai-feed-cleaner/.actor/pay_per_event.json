@@ -1,0 +1,12 @@
+{
+  "actor-start": {
+    "eventTitle": "Actor Run Start",
+    "eventDescription": "One-time initialization charge when the Actor starts a cleaning run.",
+    "eventPriceUsd": 0.005
+  },
+  "page-extracted": {
+    "eventTitle": "Page or Feed Item Extracted",
+    "eventDescription": "Charged per public web page or RSS/Atom item successfully extracted and cleaned into LLM-ready Markdown/JSON. Blocked, disallowed, or failed URLs are never charged.",
+    "eventPriceUsd": 0.002
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "actorSpecification": 1,
+  "name": "llms-txt-sitemap-bundler",
+  "title": "llms.txt & Sitemap AI Docs Bundler (MCP / RAG / n8n)",
+  "description": "Discovers /llms-full.txt, /llms.txt, and sitemap.xml documentation pages without headless browsers, outputting clean token-bounded Markdown chunks for MCP, RAG, and n8n.",
+  "version": "1.0.0",
+  "buildTag": "latest",
+  "usesStandbyMode": false,
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024,
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "dockerContextDir": "../"
+}

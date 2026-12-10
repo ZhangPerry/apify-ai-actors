@@ -1,0 +1,229 @@
+{
+  "name": "Daily llms.txt & Sitemap RAG Docs Sync (Apify Bundler)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 24,
+              "triggerAtHour": 7
+            }
+          ]
+        }
+      },
+      "id": "c1c2c3d4-3001-4000-8000-000000000001",
+      "name": "Daily 07:00 Sync Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 240]
+    },
+    {
+      "parameters": {},
+      "id": "c1c2c3d4-3001-4000-8000-000000000002",
+      "name": "Manual Test Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [220, 440]
+    },
+    {
+      "parameters": {
+        "resource": "actor",
+        "operation": "run",
+        "actorId": {
+          "__rl": true,
+          "value": "huanxi12301/llms-txt-sitemap-bundler",
+          "mode": "id",
+          "cachedResultName": "llms.txt & Sitemap AI Docs Bundler"
+        },
+        "jsonParameters": true,
+        "inputJson": "{\n  \"startUrl\": \"https://docs.n8n.io\",\n  \"includePaths\": [\"/integrations/\", \"/workflows/\"],\n  \"preferLlmsTxt\": true,\n  \"outputMode\": \"per_doc_items\",\n  \"maxDocs\": 30,\n  \"fastMode\": true,\n  \"maxCharsPerChunk\": 6000,\n  \"maxRunSecs\": 240,\n  \"respectRobotsTxt\": true,\n  \"sameOriginOnly\": true,\n  \"timeoutSecs\": 12\n}",
+        "waitForFinish": true
+      },
+      "id": "c1c2c3d4-3001-4000-8000-000000000003",
+      "name": "Apify - Run llms.txt Bundler",
+      "type": "@apify/n8n-nodes-apify.apify",
+      "typeVersion": 1,
+      "position": [500, 340],
+      "credentials": {
+        "apifyApi": {
+          "id": "REPLACE_WITH_APIFY_CREDENTIAL_ID",
+          "name": "Apify account"
+        }
+      },
+      "notes": "Calls llms-txt-sitemap-bundler ($0.005/run + $0.0025/doc) with fastMode=true & maxRunSecs=240. For >60 docs, set waitForFinish=false and use Apify Webhook or Wait + Get Dataset polling."
+    },
+    {
+      "parameters": {
+        "resource": "Datasets",
+        "operation": "Get items",
+        "datasetId": "={{ $json.defaultDatasetId }}"
+      },
+      "id": "c1c2c3d4-3001-4000-8000-000000000004",
+      "name": "Apify - Get Bundled Docs",
+      "type": "@apify/n8n-nodes-apify.apify",
+      "typeVersion": 1,
+      "position": [760, 340],
+      "credentials": {
+        "apifyApi": {
+          "id": "REPLACE_WITH_APIFY_CREDENTIAL_ID",
+          "name": "Apify account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const rows = $input.all().map(i => i.json).filter(d => d.status === 'bundled' && d.markdown);\nconst seen = new Set();\nconst chunks = [];\nlet totalTokens = 0;\n\nfor (const doc of rows) {\n  const key = doc.contentHash || doc.url;\n  if (!seen.has(key)) {\n    seen.add(key);\n    totalTokens += doc.estimatedTokens || 0;\n    chunks.push({\n      id: key.slice(0, 16),\n      url: doc.url,\n      title: doc.title,\n      section: doc.section || 'docs',\n      sourceDiscovery: doc.sourceDiscovery,\n      estimatedTokens: doc.estimatedTokens || 0,\n      contentHash: doc.contentHash,\n      markdown: doc.markdown\n    });\n  }\n}\n\nconst summaryText = chunks.length\n  ? `Synced ${chunks.length} clean documentation chunks (~${totalTokens} tokens) via llms.txt/sitemap.`\n  : '';\n\nreturn [{\n  json: {\n    docCount: chunks.length,\n    totalTokens,\n    summaryText,\n    chunks\n  }\n}];"
+      },
+      "id": "c1c2c3d4-3001-4000-8000-000000000005",
+      "name": "Prepare RAG Chunks & Summary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1020, 340]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-docs-ready",
+              "leftValue": "={{ $json.docCount }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "c1c2c3d4-3001-4000-8000-000000000006",
+      "name": "Has Bundled Docs?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [1260, 340]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.RAG_INGEST_WEBHOOK_URL || 'https://hooks.slack.com/services/REPLACE/WITH/WEBHOOK' }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: $json.summaryText, docCount: $json.docCount, totalTokens: $json.totalTokens, chunks: $json.chunks }) }}",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "c1c2c3d4-3001-4000-8000-000000000007",
+      "name": "Push Clean Docs to RAG / Webhook",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1520, 240],
+      "notes": "Replace URL with your vector-store ingestion endpoint (Supabase/Qdrant/Pinecone) or Slack/Discord webhook."
+    },
+    {
+      "parameters": {},
+      "id": "c1c2c3d4-3001-4000-8000-000000000008",
+      "name": "Skip Empty Sync",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [1520, 440]
+    }
+  ],
+  "connections": {
+    "Daily 07:00 Sync Trigger": {
+      "main": [
+        [
+          {
+            "node": "Apify - Run llms.txt Bundler",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Manual Test Trigger": {
+      "main": [
+        [
+          {
+            "node": "Apify - Run llms.txt Bundler",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apify - Run llms.txt Bundler": {
+      "main": [
+        [
+          {
+            "node": "Apify - Get Bundled Docs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apify - Get Bundled Docs": {
+      "main": [
+        [
+          {
+            "node": "Prepare RAG Chunks & Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare RAG Chunks & Summary": {
+      "main": [
+        [
+          {
+            "node": "Has Bundled Docs?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has Bundled Docs?": {
+      "main": [
+        [
+          {
+            "node": "Push Clean Docs to RAG / Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Skip Empty Sync",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": [
+    { "name": "rag" },
+    { "name": "llms-txt" },
+    { "name": "apify" },
+    { "name": "mcp" }
+  ]
+}

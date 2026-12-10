@@ -1,0 +1,14 @@
+{
+  "actorSpecification": 1,
+  "name": "github-velocity-radar",
+  "title": "GitHub Velocity & Pain-Point Radar",
+  "description": "Tracks public GitHub repository velocity, new releases, and high-frequency issue pain points via official public APIs for tech ops and n8n workflows.",
+  "version": "1.0.0",
+  "buildTag": "latest",
+  "usesStandbyMode": false,
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024,
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "dockerContextDir": "../"
+}

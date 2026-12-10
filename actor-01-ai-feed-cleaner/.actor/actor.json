@@ -1,0 +1,14 @@
+{
+  "actorSpecification": 1,
+  "name": "ai-feed-cleaner",
+  "title": "AI Feed & Web Cleaner (LLM-Ready Markdown + JSON)",
+  "description": "Extracts and cleans public web pages and RSS/Atom feeds into token-efficient LLM-ready Markdown and structured JSON for n8n, AI Agents, and MCP pipelines.",
+  "version": "1.0.0",
+  "buildTag": "latest",
+  "usesStandbyMode": false,
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024,
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "dockerContextDir": "../"
+}

@@ -1,0 +1,102 @@
+{
+  "title": "llms.txt & Sitemap AI Docs Bundler Input",
+  "description": "Bundle public documentation from llms.txt, llms-full.txt, or sitemap.xml into clean Markdown for MCP, RAG, and n8n.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "startUrl": {
+      "title": "Documentation Root URL",
+      "type": "string",
+      "description": "Public HTTP/HTTPS root URL or docs homepage (e.g. https://docs.n8n.io).",
+      "editor": "textfield",
+      "prefill": "https://docs.n8n.io"
+    },
+    "includePaths": {
+      "title": "Include URL Path Prefixes",
+      "type": "array",
+      "description": "Optional path prefixes to keep (e.g. ['/docs/', '/api/']). Leave empty to include all discovered docs.",
+      "editor": "stringList",
+      "default": []
+    },
+    "excludePaths": {
+      "title": "Exclude URL Path Prefixes",
+      "type": "array",
+      "description": "Optional path prefixes to skip (e.g. ['/blog/', '/changelog/']).",
+      "editor": "stringList",
+      "default": []
+    },
+    "preferLlmsTxt": {
+      "title": "Prefer /llms-full.txt and /llms.txt First",
+      "type": "boolean",
+      "description": "Probe /llms-full.txt and /llms.txt before falling back to robots.txt Sitemap & /sitemap.xml.",
+      "default": true
+    },
+    "outputMode": {
+      "title": "Output Mode",
+      "type": "string",
+      "description": "Emit one dataset item per doc/section (best for vector store ingestion) or a single consolidated bundle.",
+      "editor": "select",
+      "enum": ["per_doc_items", "single_bundle"],
+      "enumTitles": ["One Dataset Item per Doc/Section", "Single Consolidated Bundle"],
+      "default": "per_doc_items"
+    },
+    "maxDocs": {
+      "title": "Max Docs / Sections Bundled",
+      "type": "integer",
+      "description": "Maximum number of documentation pages or llms-full.txt sections to bundle (1-200).",
+      "minimum": 1,
+      "maximum": 200,
+      "default": 30
+    },
+    "fastMode": {
+      "title": "Fast Mode (n8n 300s Timeout & Context Guard)",
+      "type": "boolean",
+      "description": "Caps chunk size (<=16000 chars) and enforces a <290s deadline so n8n workflows never hit 300s sync timeouts.",
+      "default": true
+    },
+    "maxCharsPerChunk": {
+      "title": "Max Characters per Doc/Chunk",
+      "type": "integer",
+      "description": "Maximum characters per bundled Markdown doc/chunk (500-50000; default 6000 in fastMode).",
+      "minimum": 500,
+      "maximum": 50000,
+      "default": 6000
+    },
+    "maxRunSecs": {
+      "title": "Max Run Wall-Clock Seconds",
+      "type": "integer",
+      "description": "Graceful stop deadline in seconds (10-290 in fastMode, default 240s).",
+      "minimum": 10,
+      "maximum": 3600,
+      "default": 240
+    },
+    "respectRobotsTxt": {
+      "title": "Respect robots.txt",
+      "type": "boolean",
+      "description": "Strictly check and honor site robots.txt directives.",
+      "default": true
+    },
+    "sameOriginOnly": {
+      "title": "Restrict to Same Origin",
+      "type": "boolean",
+      "description": "Only bundle URLs belonging to the same scheme + host as startUrl.",
+      "default": true
+    },
+    "timeoutSecs": {
+      "title": "HTTP Timeout (Seconds)",
+      "type": "integer",
+      "description": "Per-request HTTP timeout in seconds (3-60).",
+      "minimum": 3,
+      "maximum": 60,
+      "default": 12
+    },
+    "userAgent": {
+      "title": "User-Agent",
+      "type": "string",
+      "description": "Transparent User-Agent header sent with public requests.",
+      "editor": "textfield",
+      "default": "Apify-LLMs-Txt-Bundler/1.0 (+https://apify.com)"
+    }
+  },
+  "required": ["startUrl"]
+}
