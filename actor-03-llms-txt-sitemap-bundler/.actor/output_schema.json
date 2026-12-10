@@ -1,0 +1,20 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "llms.txt & Sitemap AI Docs Bundler Output",
+  "description": "Token-bounded LLM-ready Markdown documentation chunks from /llms-full.txt, /llms.txt, and sitemap.xml.",
+  "type": "object",
+  "properties": {
+    "documents": {
+      "type": "string",
+      "title": "Bundled Documentation Chunks",
+      "description": "Dataset containing deduplicated documentation Markdown items or single bundle output.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run Summary",
+      "description": "Run statistics and PPE event counts stored in the default key-value store.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+    }
+  }
+}

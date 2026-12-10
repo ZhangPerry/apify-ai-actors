@@ -1,0 +1,20 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "GitHub Velocity & Pain-Point Radar Output",
+  "description": "Structured GitHub velocity scores, release summaries, and clustered issue pain points in the default dataset.",
+  "type": "object",
+  "properties": {
+    "repositories": {
+      "type": "string",
+      "title": "Analyzed Repositories",
+      "description": "Dataset containing repository metrics, latest release tags, and painPointSummary clusters.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run Summary",
+      "description": "Run statistics and PPE event counts stored in the default key-value store.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+    }
+  }
+}

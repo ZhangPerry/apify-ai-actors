@@ -1,0 +1,20 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "AI Feed & Web Cleaner Output",
+  "description": "Cleaned LLM-ready Markdown and structured metadata items stored in the default dataset, plus run summary.",
+  "type": "object",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Cleaned Markdown & JSON Items",
+      "description": "Dataset containing extracted public web pages and RSS/Atom feed items with SHA-256 contentHash and token estimates.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run Summary",
+      "description": "Run statistics and PPE event counts stored in the default key-value store.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+    }
+  }
+}
